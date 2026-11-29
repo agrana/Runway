@@ -380,7 +380,7 @@ def run(env, registry=REGISTRY, *, check_registry=False):
     sha, review = load_request(env, registry)
     if check_registry:
         return {'status': 'reviewed_request_selected'}
-    output = apply_review(review, owner_sha=sha, api=GitHubEvidence(env.get('AUTH_REDIRECT_EVIDENCE_TOKEN')),
+    output = apply_review(review, owner_sha=sha, api=GitHubEvidence(env.get('CROSS_REPO_GITHUB_TOKEN')),
                           transport=ManagementAuth(env.get('SUPABASE_AUTH_MANAGEMENT_TOKEN')))
     return {**output, 'project_ref': review.intent.project_ref, 'repository_id': review.intent.repository_id,
             'source_sha': review.intent.source_sha}

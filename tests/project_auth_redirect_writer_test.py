@@ -122,7 +122,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len(steps), 3)
         self.assertNotIn('secrets.', ''.join(steps[:2]))
         self.assertEqual(re.findall(r'\$\{\{ secrets\.(\w+) \}\}', steps[-1]),
-                         ['AUTH_REDIRECT_EVIDENCE_TOKEN', 'SUPABASE_AUTH_MANAGEMENT_TOKEN'])
+                         ['CROSS_REPO_GITHUB_TOKEN', 'SUPABASE_AUTH_MANAGEMENT_TOKEN'])
         # Run the literal workflow commands in a minimal checkout fixture, without secret values.
         with tempfile.TemporaryDirectory() as directory:
             checkout = Path(directory)
