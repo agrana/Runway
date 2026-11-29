@@ -45,6 +45,6 @@ jobs:
         run: python3 -Es scripts/project-auth-redirect-writer.py --check-registry
       - name: Verify application evidence and reconcile Auth redirects
         env:
-          AUTH_REDIRECT_EVIDENCE_TOKEN: ${{ secrets.AUTH_REDIRECT_EVIDENCE_TOKEN }}
+          CROSS_REPO_GITHUB_TOKEN: ${{ secrets.CROSS_REPO_GITHUB_TOKEN }}
           SUPABASE_AUTH_MANAGEMENT_TOKEN: ${{ secrets.SUPABASE_AUTH_MANAGEMENT_TOKEN }}
         run: python3 -Es scripts/project-auth-redirect-writer.py
