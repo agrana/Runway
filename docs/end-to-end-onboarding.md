@@ -17,6 +17,8 @@ A green build, a Vercel URL, public Supabase configuration discovery or a test a
 
 ## Operator path
 
+Use the [onboarding credential inventory](onboarding-credentials.md) to see where each input is used and which inputs can be reused from a private seed repository.
+
 1. Generate an independent repository through GitHub's **Use this template**.
 2. Configure GitHub Secrets for Vercel, Cloudflare and the approved database/runtime/migration identities (the live database target comes from those Supabase Secrets, not from an `onboarding.config.json` database field). Merge a prepared `onboarding.config.json` with the intended hostname, Cloudflare zone and `auto_apply` policy. Confirm the target account, zone and database before provisioning an app project. App-owned schema/namespace, migrations, grants and RLS remain mandatory readiness requirements; live orchestration for them is still missing.
 3. **App Quality (APP-006)** runs on the default-branch head. Actions installs the runner dependencies and runs disposable PostgreSQL isolation tests with synthetic fixtures. **Merge onboarding** gates provider writes on that successful current-head quality run.
